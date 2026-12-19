@@ -1,11 +1,16 @@
----
-description: Coder workspace context — where the agent runs and how to report it
-alwaysApply: true
----
+# Agent instructions
+
+At the **start of a new agent conversation** (first assistant turn after the user opens or switches to this workspace), establish **where** the agent is running before doing substantive work:
+
+Follow org defaults: https://github.com/DataKnifeAI/.github/blob/main/AGENTS.md
+Shared skills: https://github.com/DataKnifeAI/agent-skills
+
+Do not add vendor-only instruction files (`CLAUDE.md`, `.cursorrules`, Copilot
+copies, Cursor `.mdc`).
+
+## This repository
 
 # Coder workspace
-
-This repository is meant to be opened as a **Coder** remote workspace (DataKnife templates such as DKAI DevPod / Arch / Agent). The Cursor agent often runs **inside** that Coder-provisioned environment, not only on a local machine. Treat paths, `coder` CLI, and cluster/network assumptions accordingly.
 
 ## Location note at conversation start
 
@@ -34,15 +39,8 @@ Put **each additional repository or application project**—anything that is not
 
 **`/home/coder/agent-workspace/git/<project>/`**
 
-Use **one directory per repo** (separate clones: `git/api/`, `git/web/`, …) so you can run **multiple Cursor sessions or a multi-root workspace** (`.code-workspace`) across several projects without stuffing unrelated code into the template root. This layout is for **working across multiple repos/projects**, not for describing Git’s `git worktree` command.
-
-**Cursor worktrees** (chat commands like `/worktree` and `/best-of-n`, CLI `--worktree`) are Cursor’s **isolated checkouts** for agent work; they are managed under **`~/.cursor/worktrees`** by default and are documented separately—see [Cursor Worktrees](https://cursor.com/docs/configuration/worktrees). Do not confuse that mechanism with the `git/` sibling-repo layout above.
-
-Keep **`/home/coder/agent-workspace`** itself for this template only: skills (`.cursor/skills/`), hooks, and shared rules.
-
 **Locally** (not on Coder), mirror the same layout: `<clone-of-this-repo>/git/<project>/`.
 
 ## References
 
-- Coder CLI skill: `.cursor/skills/agent-skills/skills/coder-cli/SKILL.md`
 - Coder docs: [Workspaces](https://coder.com/docs/workspaces)
